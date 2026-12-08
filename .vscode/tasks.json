@@ -8,6 +8,7 @@
                 "/Zi",
                 "/EHsc",
                 "/nologo",
+                "/utf-8",
                 "/Fe${fileDirname}\\${fileBasenameNoExtension}.exe",
                 "/Fe${workspaceFolder}\\main.exe",
                 "${workspaceFolder}\\main.c",

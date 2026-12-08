@@ -13,4 +13,5 @@
 !/.vscode/tasks.json
 
 # Generated results
+/data.txt
 /results.txt

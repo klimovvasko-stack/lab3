@@ -1,3 +1,5 @@
+#include <errno.h>
+#include <stdio.h>
 #include "applicants.h"
 
 void selection_sort(struct Applicant a[], int n)
@@ -35,5 +37,64 @@ void assign_grades(struct Applicant applicants[], int n, int k1, int k2, int k3)
         } else {
             applicants[i].grade = 2;
         }
+    }
+}
+
+int save_applicants(const struct Applicant applicants[], int n, const char *filename){
+    FILE *file = fopen(filename, "w");
+    if (file == NULL){
+        fprintf(stderr, "Не удалось открыть файл %s для записи.\n", filename);
+        return 0;
+    }
+
+    for (int i = 0; i < n; i++){
+        fprintf(file, "%s %d %d\n", applicants[i].surename,
+             applicants[i].points, applicants[i].grade);
+    }
+
+    fclose(file);
+    return 1;
+}
+
+int load_applicants(struct Applicant applicants[], int capacity, const char *filename)
+{
+    FILE *file = fopen(filename, "r");
+    if (file == NULL) {
+        if (errno == ENOENT) {
+            return 0;
+        }
+        fprintf(stderr, "Не удалось открыть файл %s для чтения.\n", filename);
+        return -1;
+    }
+
+    int count = 0;
+    int fields_read;
+    struct Applicant loaded = {0};
+    while ((fields_read = fscanf(file, "%99s %d %d",
+                                loaded.surename, &loaded.points, &loaded.grade)) == 3) {
+        if (count >= capacity) {
+            fclose(file);
+            fprintf(stderr, "В файле %s больше %d записей.\n", filename, capacity);
+            return -1;
+        }
+        applicants[count] = loaded;
+        count++;
+    }
+    fclose(file);
+    return count;
+}
+
+void show_data(const struct Applicant applicants[], int n)
+{
+    if (n == 0) {
+        puts("Список абитуриентов пуст.");
+        return;
+    }
+
+    printf("Записей: %d\n", n);
+    puts("Фамилия | Баллы | Оценка");
+    for (int i = 0; i < n; i++) {
+        printf("%s | %d | %d\n", applicants[i].surename,
+               applicants[i].points, applicants[i].grade);
     }
 }
