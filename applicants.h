@@ -7,11 +7,11 @@ struct Applicant {
     int grade;
 };
 
-void selection_sort(struct Applicant a[], int n);
-void assign_grades(struct Applicant applicants[], int n, int k1, int k2, int k3);
-int save_applicants(const struct Applicant applicants[], int n, const char *filename);
-int load_applicants(struct Applicant applicants[], int capacity, const char *filename);
-void show_data(const struct Applicant applicants[], int n);
-void show_matching_applicants(const struct Applicant applicants[], int n, const char *surname);
+void selection_sort(struct Applicant[], int);
+void assign_grades(struct Applicant[], int, int, int, int);
+int save_applicants(const struct Applicant[], int, const char *);
+int load_applicants(struct Applicant[], int, const char *);
+void show_data(const struct Applicant[], int);
+void show_matching_applicants(const struct Applicant[], int, const char *);
 
 #endif
