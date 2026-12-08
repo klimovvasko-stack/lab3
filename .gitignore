@@ -1,0 +1,16 @@
+# C build output
+*.o
+*.obj
+*.exe
+*.pdb
+*.ilk
+/build/
+/out/
+
+# Local editor files
+/.vs/
+/.vscode/*
+!/.vscode/tasks.json
+
+# Generated results
+/results.txt
