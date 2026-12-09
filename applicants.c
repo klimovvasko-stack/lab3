@@ -1,4 +1,3 @@
-#include <errno.h>
 #include <stdio.h>
 #include <string.h>
 #include "applicants.h"
@@ -66,23 +65,18 @@ int save_applicants(const struct Applicant applicants[],
 {
     FILE *file = fopen(filename, "w");
     if (file == NULL) {
-        fprintf(stderr, "Не удалось открыть файл %s.\n", filename);
         return 0;
     }
 
     for (int i = 0; i < n; i++) {
         if (fprintf(file, "%s %d %d\n", applicants[i].surename,
                     applicants[i].points, applicants[i].grade) < 0) {
-            fprintf(stderr, "Ошибка записи в файл.\n");
             fclose(file);
             return 0;
         }
     }
 
-    if (fclose(file) != 0) {
-        fprintf(stderr, "Ошибка закрытия файла.\n");
-        return 0;
-    }
+    fclose(file);
 
     return 1;
 }
