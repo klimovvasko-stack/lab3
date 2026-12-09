@@ -1,5 +1,3 @@
-#include <ctype.h>
-#include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <windows.h>
@@ -147,7 +145,8 @@ static int finish_input_line(void)
     int only_spaces = 1;
     int character;
     while ((character = getchar()) != '\n' && character != EOF) {
-        if (!isspace(character)) {
+        if (character != ' ' && character != '\t' && character != '\r' &&
+            character != '\v' && character != '\f') {
             only_spaces = 0;
         }
     }
@@ -172,14 +171,12 @@ static int read_applicant(struct Applicant *applicant)
     }
 
     printf("Введите баллы:\n");
-    long long points;
-    int fields = scanf("%11lld", &points);
-    if (!finish_input_line() || fields != 1 || points < 0 || points > INT_MAX) {
+    int fields = scanf("%d", &applicant->points);
+    if (!finish_input_line() || fields != 1 || applicant->points < 0) {
         puts("Баллы должны быть целым неотрицательным числом.");
         return 0;
     }
 
-    applicant->points = (int)points;
     applicant->grade = 0;
     return 1;
 }

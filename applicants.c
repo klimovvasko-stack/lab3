@@ -1,5 +1,4 @@
 #include <stdio.h>
-#include <string.h>
 #include "applicants.h"
 
 // Сортировка выбором по убыванию баллов
@@ -98,7 +97,6 @@ int load_applicants(struct Applicant applicants[],
                                 loaded.surename, &loaded.points, &loaded.grade)) == 3) {
         if (count >= capacity) {
             fclose(file);
-            fprintf(stderr, "Превышен размер массива.\n");
             return -1;
         }
 
@@ -126,13 +124,22 @@ void show_data(const struct Applicant applicants[], int n)
     }
 }
 
+static int my_strcmp(const char first[], const char second[])
+{
+    int i = 0;
+    while (first[i] != '\0' && first[i] == second[i]) {
+        i++;
+    }
+    return (unsigned char)first[i] - (unsigned char)second[i];
+}
+
 // Поиск абитуриентов по фамилии
 void show_matching_applicants(const struct Applicant applicants[],
                               int n, const char *surname)
 {
     int found = 0;
     for (int i = 0; i < n; i++) {
-        if (strcmp(applicants[i].surename, surname) == 0) {
+        if (my_strcmp(applicants[i].surename, surname) == 0) {
             printf("%s | баллы: %d | оценка: %d\n", applicants[i].surename,
                    applicants[i].points, applicants[i].grade);
             found = 1;
